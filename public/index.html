@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出口成码 - AI应用生成平台</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0idXJsKCNncmFkaWVudDApIi8+CjxwYXRoIGQ9Ik04IDEySDE2VjIwSDhWMTJaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTggMTJIMjZWMjBIMThWMTJaIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC44Ii8+CjxwYXRoIGQ9Ik0xNiA4SDE2VjE2SDhWOEgxNloiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjYiLz4KPHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4PSI4IiB5PSI4Ij4KPHBhdGggZD0iTTggMTJMMTIgOEw4IDRMMTIgOEw4IDEyWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9ImdyYWRpZW50MCIgeDE9IjAiIHkxPSIwIiB4Mj0iMzIiIHkyPSIzMiI+CjxzdG9wIHN0b3AtY29sb3I9IiMxZTNhOGEiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjM2I4MmY2Ii8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 主题变量定义 */
+        :root {
+            /* 默认主题 - 深蓝专业 */
+            --primary-color: #1e3a8a;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e40af;
+            --secondary-color: #64748b;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            --gradient-secondary: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+        }
+
+        /* 暗黑主题 */
+        [data-theme="dark"] {
+            --primary-color: #3b82f6;
+            --primary-light: #60a5fa;
+            --primary-dark: #2563eb;
+            --secondary-color: #94a3b8;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4);
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+            --gradient-secondary: linear-gradient(135deg, #06b6d4 0%, #22d3ee 100%);
+        }
+
+        /* 绿色自然主题 */
+        [data-theme="nature"] {
+            --primary-color: #059669;
+            --primary-light: #10b981;
+            --primary-dark: #047857;
+            --secondary-color: #6b7280;
+            --accent-color: #84cc16;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f0fdf4;
+            --bg-tertiary: #dcfce7;
+            --text-primary: #064e3b;
+            --text-secondary: #047857;
+            --text-muted: #6b7280;
+            --border-color: #bbf7d0;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --gradient-primary: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            --gradient-secondary: linear-gradient(135deg, #84cc16 0%, #65a30d 100%);
+        }
+
+        /* 紫色优雅主题 */
+        [data-theme="elegant"] {
+            --primary-color: #7c3aed;
+            --primary-light: #8b5cf6;
+            --primary-dark: #6d28d9;
+            --secondary-color: #6b7280;
+            --accent-color: #ec4899;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-primary: #faf5ff;
+            --bg-secondary: #f3e8ff;
+            --bg-tertiary: #e9d5ff;
+            --text-primary: #581c87;
+            --text-secondary: #6b21a8;
+            --text-muted: #6b7280;
+            --border-color: #d8b4fe;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+            --gradient-secondary: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+        }
+
+        /* 响应式字体大小变量 */
+        :root {
+            --font-size-xs: clamp(0.75rem, 2vw, 0.875rem);
+            --font-size-sm: clamp(0.875rem, 2.5vw, 1rem);
+            --font-size-base: clamp(1rem, 3vw, 1.125rem);
+            --font-size-lg: clamp(1.125rem, 3.5vw, 1.25rem);
+            --font-size-xl: clamp(1.25rem, 4vw, 1.5rem);
+            --font-size-2xl: clamp(1.5rem, 5vw, 2rem);
+            --font-size-3xl: clamp(2rem, 6vw, 2.5rem);
+            --font-size-4xl: clamp(2.5rem, 7vw, 3rem);
+            --spacing-xs: clamp(0.25rem, 1vw, 0.5rem);
+            --spacing-sm: clamp(0.5rem, 1.5vw, 1rem);
+            --spacing-md: clamp(1rem, 2vw, 1.5rem);
+            --spacing-lg: clamp(1.5rem, 3vw, 2rem);
+            --spacing-xl: clamp(2rem, 4vw, 3rem);
+        }
+
+        /* 全局样式 */
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background: var(--bg-secondary);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--text-primary);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+        }
+
+        /* 响应式容器 */
+        .container-fluid {
+            padding-left: var(--spacing-md);
+            padding-right: var(--spacing-md);
+        }
+
+        /* 响应式按钮 */
+        .btn {
+            font-size: var(--font-size-sm);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-sm {
+            font-size: var(--font-size-xs);
+            padding: var(--spacing-xs) var(--spacing-sm);
+        }
+
+        .btn-lg {
+            font-size: var(--font-size-lg);
+            padding: var(--spacing-md) var(--spacing-lg);
+        }
+
+        /* 响应式表单 */
+        .form-control, .form-select {
+            font-size: var(--font-size-sm);
+            padding: var(--spacing-sm);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .form-label {
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        /* 响应式卡片 */
+        .card {
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .card-header {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+
+        .card-body {
+            padding: var(--spacing-md);
+        }
+
+        /* 主题切换器 */
+        .theme-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 8px;
+            background: var(--bg-primary);
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .theme-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-btn.active {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px var(--primary-color);
+        }
+
+        .theme-btn[data-theme="default"] {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+        }
+
+        .theme-btn[data-theme="dark"] {
+            background: linear-gradient(135deg, #0f172a, #334155);
+        }
+
+        .theme-btn[data-theme="nature"] {
+            background: linear-gradient(135deg, #059669, #10b981);
+        }
+
+        .theme-btn[data-theme="elegant"] {
+            background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+        }
+
+        .main-container {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            margin: var(--spacing-lg) auto;
+            max-width: 1200px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: var(--spacing-xl) var(--spacing-lg);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.15"/><circle cx="10" cy="50" r="0.5" fill="white" opacity="0.15"/><circle cx="90" cy="30" r="0.5" fill="white" opacity="0.15"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header h1 {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: var(--font-size-lg);
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 生成日志样式 */
+        .generation-log-entry {
+            border-left: 3px solid transparent;
+            padding-left: var(--spacing-sm);
+            margin-bottom: var(--spacing-xs);
+            font-size: var(--font-size-sm);
+            animation: fadeIn 0.3s ease-in;
+            will-change: opacity, transform;
+            contain: layout style paint;
+        }
+
+        .generation-log-entry:hover {
+            border-left-color: var(--primary-color);
+            background: var(--bg-tertiary);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 优化滚动性能 */
+        #generationOutput, #logsOutput {
+            overflow-anchor: none;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            font-size: var(--font-size-sm);
+            line-height: 1.5;
+        }
+
+        /* 减少重绘 */
+        .generation-log-entry:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+
+        /* 响应式主题切换器 */
+        .theme-switcher {
+            position: fixed;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            z-index: 1000;
+            display: flex;
+            gap: var(--spacing-xs);
+            background: var(--bg-primary);
+            padding: var(--spacing-sm);
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .theme-btn {
+            width: clamp(28px, 4vw, 32px);
+            height: clamp(28px, 4vw, 32px);
+            border-radius: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 响应式导航 */
+        .nav-tabs {
+            font-size: var(--font-size-sm);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-tabs .nav-link {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: 8px 8px 0 0;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .nav-tabs .nav-link.active {
+            background: var(--bg-primary);
+            color: var(--primary-color);
+            border-color: var(--border-color);
+        }
+
+        /* 响应式表格 */
+        .table {
+            font-size: var(--font-size-sm);
+        }
+
+        .table th {
+            font-weight: 600;
+            padding: var(--spacing-sm);
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .table td {
+            padding: var(--spacing-sm);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* 响应式徽章 */
+        .badge {
+            font-size: var(--font-size-xs);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 6px;
+        }
+
+        /* 响应式模态框 */
+        .modal-content {
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-primary);
+        }
+
+        .modal-header {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+        }
+
+        .modal-body {
+            padding: var(--spacing-md);
+        }
+
+        .modal-footer {
+            padding: var(--spacing-md);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* 响应式管理员链接 */
+        .admin-link {
+            position: fixed;
+            bottom: var(--spacing-md);
+            right: var(--spacing-md);
+            width: clamp(48px, 6vw, 56px);
+            height: clamp(48px, 6vw, 56px);
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            font-size: clamp(18px, 3vw, 20px);
+        }
+
+        .admin-link:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        /* 媒体查询 - 针对极小屏幕优化 */
+        @media (max-width: 480px) {
+            .main-container {
+                margin: var(--spacing-sm);
+                border-radius: 12px;
+            }
+
+            .header {
+                padding: var(--spacing-lg) var(--spacing-md);
+            }
+
+            .theme-switcher {
+                top: var(--spacing-sm);
+                right: var(--spacing-sm);
+                padding: var(--spacing-xs);
+            }
+
+            .btn {
+                padding: var(--spacing-xs) var(--spacing-sm);
+                font-size: var(--font-size-xs);
+            }
+
+            .card-body {
+                padding: var(--spacing-sm);
+            }
+
+            .container-fluid {
+                padding-left: var(--spacing-sm);
+                padding-right: var(--spacing-sm);
+            }
+        }
+
+        /* 媒体查询 - 针对大屏幕优化 */
+        @media (min-width: 1400px) {
+            .main-container {
+                max-width: 1400px;
+            }
+
+            .header h1 {
+                font-size: var(--font-size-4xl);
+            }
+        }
+
+        /* 流体排版 - 确保文本在大屏幕上不会过宽 */
+        @media (min-width: 1200px) {
+            .container-fluid {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+        }
+
+        .bg-gradient {
+            background: var(--gradient-primary) !important;
+        }
+
+        .progress-bar-animated.bg-gradient {
+            background-image: var(--gradient-primary);
+            background-size: 200% 100%;
+            animation: gradient 2s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .form-section {
+            padding: 2rem;
+            background: var(--bg-primary);
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem var(--primary-color);
+            box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--primary-color) 25%, transparent);
+        }
+
+        .form-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-generate {
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            padding: 12px 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-generate::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-generate:hover::before {
+            left: 100%;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            color: white;
+        }
+
+        .code-section {
+            padding: 2rem;
+            background: var(--bg-secondary);
+            min-height: 400px;
+        }
+
+        .file-card {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .file-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .file-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-file-action {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            color: white;
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-file-action:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .code-container {
+            max-height: 400px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .code-container pre {
+            margin: 0;
+            border-radius: 0;
+            background: var(--bg-tertiary) !important;
+            color: var(--text-primary);
+        }
+
+        .deployment-section {
+            padding: 2rem;
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-deploy {
+            background: var(--gradient-secondary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            padding: 12px 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-deploy:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            color: white;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .status-generating {
+            background: color-mix(in srgb, var(--warning-color) 20%, var(--bg-primary));
+            color: var(--warning-color);
+            border: 1px solid color-mix(in srgb, var(--warning-color) 50%, transparent);
+        }
+
+        .status-generated {
+            background: color-mix(in srgb, var(--primary-color) 20%, var(--bg-primary));
+            color: var(--primary-color);
+            border: 1px solid color-mix(in srgb, var(--primary-color) 50%, transparent);
+        }
+
+        .status-deploying {
+            background: color-mix(in srgb, var(--warning-color) 20%, var(--bg-primary));
+            color: var(--warning-color);
+            border: 1px solid color-mix(in srgb, var(--warning-color) 50%, transparent);
+        }
+
+        .status-deployed {
+            background: color-mix(in srgb, var(--success-color) 20%, var(--bg-primary));
+            color: var(--success-color);
+            border: 1px solid color-mix(in srgb, var(--success-color) 50%, transparent);
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading-spinner.active {
+            display: block;
+        }
+
+        .project-info {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .admin-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--gradient-secondary);
+            color: white;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+        }
+
+        .admin-link:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        .generating {
+            animation: pulse 1.5s infinite;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .theme-switcher {
+                top: 10px;
+                right: 10px;
+            }
+            
+            .header {
+                padding: 2rem 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-section, .code-section, .deployment-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 主题切换器 -->
+    <div class="theme-switcher">
+        <div class="theme-btn active" data-theme="default" title="深蓝专业主题"></div>
+        <div class="theme-btn" data-theme="dark" title="暗黑主题"></div>
+        <div class="theme-btn" data-theme="nature" title="绿色自然主题"></div>
+        <div class="theme-btn" data-theme="elegant" title="紫色优雅主题"></div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="main-container">
+            <!-- 头部 -->
+            <div class="header">
+                <h1><i class="fas fa-rocket"></i> 出口成码</h1>
+                <p>快速构建现代化Web应用的专业平台</p>
+            </div>
+
+            <!-- 表单区域 -->
+            <div class="form-section">
+                <form id="generateForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="appName" class="form-label">应用名称</label>
+                            <input type="text" class="form-control" id="appName" placeholder="例如：待办事项管理" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="language" class="form-label">开发语言</label>
+                            <select class="form-select" id="language" required>
+                                <option value="">选择语言</option>
+                                <option value="nodejs">Node.js</option>
+                                <option value="python">Python Flask</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="appDescription" class="form-label">应用描述</label>
+                        <textarea class="form-control" id="appDescription" rows="3" 
+                                placeholder="描述你想要生成的应用功能，例如：一个简单的待办事项管理应用，可以添加、删除、标记完成任务" required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-generate btn-lg">
+                            <i class="fas fa-rocket"></i> 创建应用
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- 加载状态 -->
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">创建中...</span>
+                </div>
+                <p class="mt-3">正在为你创建应用，请稍候...</p>
+            </div>
+
+            <!-- 项目信息 -->
+            <div class="project-info d-none" id="projectInfo">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5><i class="fas fa-info-circle"></i> 项目信息</h5>
+                    <div class="btn-group btn-group-sm">
+                        <button class="btn btn-outline-info" onclick="appGenerator.showProjectLogs(appGenerator.currentProject?.id)" title="查看日志">
+                            <i class="fas fa-file-alt"></i> 日志
+                        </button>
+                        <button class="btn btn-outline-success" id="deployBtn" onclick="appGenerator.deployApp()" title="部署应用">
+                            <i class="fas fa-rocket"></i> 部署
+                        </button>
+                        <button class="btn btn-outline-warning" id="regenerateFileBtn" onclick="appGenerator.regenerateFile()" title="重新生成文件">
+                            <i class="fas fa-sync"></i> 重新生成
+                        </button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <strong>端口:</strong> <span id="projectPort"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>访问地址:</strong> <span id="projectDomain"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>状态:</strong> <span id="projectStatus" class="status-badge"></span>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>创建时间:</strong> <span id="projectCreated"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 代码展示区域 -->
+            <div class="code-section d-none" id="codeSection">
+                <h4 class="mb-4"><i class="fas fa-folder-open"></i> 应用文件</h4>
+                <div id="filesContainer"></div>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- 管理员入口 -->
+    <a href="/admin" class="admin-link" title="管理员后台">
+        <i class="fas fa-cog"></i>
+    </a>
+
+    <!-- 文件操作模态框 -->
+    <div class="modal fade" id="fileModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="fileModalTitle">文件操作</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <pre><code class="language-javascript" id="fileModalCode"></code></pre>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                    <button type="button" class="btn btn-warning" id="regenerateFileBtn">
+                        <i class="fas fa-redo"></i> 重新生成
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
